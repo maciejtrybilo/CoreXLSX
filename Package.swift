@@ -7,10 +7,10 @@ import PackageDescription
 let package = Package(
   name: "CoreXLSX",
   platforms: [
-    .macOS(.v10_11),
-    .iOS(.v9),
-    .tvOS(.v9),
-    .watchOS(.v2),
+    .macOS(.v12),
+    .iOS(.v15),
+    .tvOS(.v15),
+    .watchOS(.v9),
   ],
   products: [
     // Products define the executables and libraries produced by a package,

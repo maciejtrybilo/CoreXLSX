@@ -42,7 +42,7 @@ public class XLSXFile {
   }()
 
   /// Buffer size passed to `archive.extract` call
-  private let bufferSize: UInt32
+  private let bufferSize: Int
 
   /// - Parameters:
   ///   - filepath: path to the `.xlsx` file to be processed.
@@ -59,16 +59,17 @@ public class XLSXFile {
   /// span more than a few lines.
   public init?(
     filepath: String,
-    bufferSize: UInt32 = 10 * 1024 * 1024,
+    bufferSize: Int = 10 * 1024 * 1024,
     errorContextLength: UInt = 0
   ) {
     let archiveURL = URL(fileURLWithPath: filepath)
 
-    guard let archive = Archive(url: archiveURL, accessMode: .read) else {
+    do {
+      self.archive = try Archive(url: archiveURL, accessMode: .read)
+    } catch {
       return nil
     }
 
-    self.archive = archive
     self.bufferSize = bufferSize
     decoder.errorContextLength = errorContextLength
   }
@@ -84,13 +85,16 @@ public class XLSXFile {
   /// around that location of specified length.
   public init(
     data: Data,
-    bufferSize: UInt32 = 10 * 1024 * 1024,
+    bufferSize: Int = 10 * 1024 * 1024,
     errorContextLength: UInt = 0
   ) throws {
-    guard let archive = Archive(data: data, accessMode: .read)
-    else { throw CoreXLSXError.dataIsNotAnArchive }
+    
+    do {
+      self.archive = try Archive(data: data, accessMode: .read)
+    } catch {
+      throw CoreXLSXError.dataIsNotAnArchive
+    }
 
-    self.archive = archive
     self.bufferSize = bufferSize
     decoder.errorContextLength = errorContextLength
   }
